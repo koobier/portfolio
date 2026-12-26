@@ -49,6 +49,8 @@ export type Case = {
   urlLabel: string;
   /** shown next to the live link when the repository is private */
   codeNote?: T;
+  /** public Figma file with the design process, opened on the Flow page */
+  figma?: string;
   shot: string;
   /** width / height of `shot`, so it is never cropped */
   shotRatio: number;
@@ -100,6 +102,7 @@ export const CASES: Case[] = [
     stack: ["Astro", "Supabase", "PostgreSQL", "Resend", "Cloudflare", "OVH"],
     url: "https://poludniowabasketliga.com/",
     urlLabel: "poludniowabasketliga.com",
+    figma: "https://www.figma.com/design/8J9udUKs8H5cK4Wf3roRow?node-id=0-1",
     codeNote: { pl: "Kod prywatny, pokażę na rozmowie", en: "Private code, happy to show it in an interview" },
     shot: "/img/liga-shot.jpg",
     shotRatio: 1600 / 836,
@@ -381,6 +384,7 @@ export const CASES: Case[] = [
     stack: ["Next.js", "React", "Tailwind", "Supabase", "Resend", "Cloudflare"],
     url: "https://crosslab.pl/",
     urlLabel: "crosslab.pl",
+    figma: "https://www.figma.com/design/9M9iAftzFhlUIKQ6ESvwgx?node-id=1-30",
     shot: "/img/crosslab-shot.jpg",
     shotRatio: 1600 / 835,
     mobile: "/img/crosslab-mobile.jpg",
@@ -605,6 +609,7 @@ export const UI = {
   time: { pl: "Czas", en: "Time" },
   stack: { pl: "Stack", en: "Stack" },
   live: { pl: "Odwiedź stronę", en: "Visit site" },
+  figma: { pl: "Zobacz w Figmie", en: "View in Figma" },
   problem: { pl: "Problem", en: "Problem" },
   goal: { pl: "Cel", en: "Goal" },
   process: { pl: "Proces", en: "Process" },

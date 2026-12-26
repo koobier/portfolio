@@ -141,7 +141,8 @@ export default function CaseView({ slug }: { slug: string }) {
                 <dd className="mt-1">{c.stack.join(", ")}</dd>
               </div>
             </dl>
-            <Magnetic className="mt-7" strength={0.2}>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Magnetic strength={0.2}>
               <a href={c.url} target="_blank" rel="noopener" className="group flex h-12 items-center gap-3 rounded-full bg-ink pl-5 pr-1.5 text-[14px] font-medium text-paper">
                 {t(UI.live)}
                 <span className="-ml-1.5 hidden text-paper/60 sm:inline">{c.urlLabel}</span>
@@ -150,6 +151,15 @@ export default function CaseView({ slug }: { slug: string }) {
                 </span>
               </a>
             </Magnetic>
+            {c.figma && (
+              <Magnetic strength={0.2}>
+                <a href={c.figma} target="_blank" rel="noopener" className="group flex h-12 items-center gap-3 rounded-full border border-ink pl-5 pr-5 text-[14px] font-medium transition-colors duration-300 hover:border-orange hover:bg-orange">
+                  {t(UI.figma)}
+                  <ArrowUR className="h-3 w-3 transition-transform duration-500 group-hover:rotate-45" />
+                </a>
+              </Magnetic>
+            )}
+            </div>
             {c.codeNote && <p className="mt-3 text-[14px] text-gray-1">{t(c.codeNote)}</p>}
           </Rise>
         </div>
