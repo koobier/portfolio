@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #ecebe7;
+  --color-paper-2: #e2e1dc;
+  --color-ink: #0f0f0e;
+  --color-ink-2: #1a1a19;
+  --color-gray-1: #4d4d4a;
+  --color-gray-2: #7a7975;
+  --color-gray-3: #b6b5b0;
+  --color-rule: rgb(15 15 14 / 0.14);
+  --color-orange: #ff4f00;
+
+  --font-display: var(--font-anybody), "Arial", sans-serif;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-dot: var(--font-doto), var(--font-geist-mono), monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-orange);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 3px;
+}
+
+* {
+  scrollbar-color: var(--color-gray-3) var(--color-paper);
+  scrollbar-width: thin;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 112, "wght" 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.86;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* animated underline used on text links */
+.ulink {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.5s var(--ease-out-expo);
+}
+.ulink:hover,
+.ulink:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* film grain-free paper: a faint baseline grid only on large screens */
+.rules {
+  background-image: linear-gradient(to right, var(--color-rule) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%;
+}
+
+/* custom cursor on mouse devices */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+/* dot-matrix labels */
+.dot {
+  font-family: var(--font-dot);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
