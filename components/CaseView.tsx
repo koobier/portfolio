@@ -110,7 +110,7 @@ export default function CaseView({ slug }: { slug: string }) {
           <span className="dot text-[14px] text-orange">{t(c.kind)}</span>
         </div>
 
-        <h1 className="display mt-10 text-[clamp(52px,10.5vw,190px)] leading-[0.84] tracking-[-0.035em]">
+        <h1 className="display mt-10 text-[clamp(36px,11.2vw,52px)] sm:text-[clamp(52px,10.5vw,190px)] leading-[0.84] tracking-[-0.035em]">
           <Reveal>
             <VarText text={c.name} />
           </Reveal>
@@ -150,6 +150,7 @@ export default function CaseView({ slug }: { slug: string }) {
                 </span>
               </a>
             </Magnetic>
+            {c.codeNote && <p className="mt-3 text-[14px] text-gray-1">{t(c.codeNote)}</p>}
           </Rise>
         </div>
       </header>
@@ -269,7 +270,7 @@ export default function CaseView({ slug }: { slug: string }) {
         </Section>
       )}
 
-      <Section label={t(UI.tech)}>
+      <Section label={t(c.techTitle ?? UI.tech)}>
         <ul className="space-y-4">
           {c.tech.map((x) => (
             <Rise key={x.pl}>

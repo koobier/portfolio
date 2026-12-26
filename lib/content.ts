@@ -47,6 +47,8 @@ export type Case = {
   stack: string[];
   url: string;
   urlLabel: string;
+  /** shown next to the live link when the repository is private */
+  codeNote?: T;
   shot: string;
   /** width / height of `shot`, so it is never cropped */
   shotRatio: number;
@@ -59,6 +61,8 @@ export type Case = {
   results?: { value: string; label: T }[];
   resultsNote?: T;
   metricsInstead?: { name: T; why: T }[];
+  /** replaces the "Under the hood" label when there is no code */
+  techTitle?: T;
   tech: T[];
   system?: SystemInfo;
 };
@@ -96,6 +100,7 @@ export const CASES: Case[] = [
     stack: ["Astro", "Supabase", "PostgreSQL", "Resend", "Cloudflare", "OVH"],
     url: "https://poludniowabasketliga.com/",
     urlLabel: "poludniowabasketliga.com",
+    codeNote: { pl: "Kod prywatny, pokażę na rozmowie", en: "Private code, happy to show it in an interview" },
     shot: "/img/liga-shot.jpg",
     shotRatio: 1600 / 836,
     mobile: "/img/liga-mobile.jpg",
@@ -321,6 +326,84 @@ export const CASES: Case[] = [
     },
   },
   {
+    slug: "patrycja-kobierecka",
+    name: "Patrycja Kobierecka",
+    kind: { pl: "Projekt dla klientki", en: "Client project" },
+    summary: {
+      pl: "Portfolio konsultantki marketingu, która pracuje z markami z Polski i z zagranicy. Po angielsku, zaprojektowane w Figmie i wdrożone we Framerze.",
+      en: "A portfolio for a marketing consultant who works with brands in Poland and abroad. In English, designed in Figma and built in Framer.",
+    },
+    client: { pl: "Patrycja Kobierecka-Nava, konsultantka marketingu", en: "Patrycja Kobierecka-Nava, marketing consultant" },
+    role: { pl: "UX/UI, wdrożenie we Framerze", en: "UX/UI, Framer build" },
+    stack: ["Figma", "Framer"],
+    url: "https://patrycjakobierecka.framer.website/",
+    urlLabel: "patrycjakobierecka.framer.website",
+    shot: "/img/patrycja-shot.jpg",
+    shotRatio: 1600 / 1000,
+    mobile: "/img/patrycja-mobile.jpg",
+    problem: {
+      pl: "Social media, e-mail marketing, strony, SEO i teksty: jedna osoba, pięć usług. Bez wyraźnej struktury odwiedzający widzi długą listę i nie wie, z kim ma do czynienia ani od czego zacząć.",
+      en: "Social media, email marketing, websites, SEO and writing: one person, five services. Without a clear structure, a visitor sees a long list and can’t tell who this is or where to start.",
+    },
+    goal: {
+      pl: "Pierwszy ekran mówi, kim jest Patrycja i w czym pomaga. Dalej można obejrzeć prace, sprawdzić usługi i napisać.",
+      en: "The first screen says who Patrycja is and how she helps. From there you can see the work, check the services and get in touch.",
+    },
+    decision: {
+      title: { pl: "Najpierw osoba, potem oferta", en: "The person first, then the offer" },
+      body: {
+        pl: "Konsultantkę wybiera się inaczej niż produkt: najpierw trzeba wiedzieć, z kim się rozmawia. Dlatego zdjęcie, imię i rola stoją w pierwszym ekranie obok hasła, a usługi pojawiają się dopiero po „About Me” i pracach.",
+        en: "You don’t pick a consultant the way you pick a product: first you want to know who you’re talking to. So the photo, name and role share the first screen with the headline, and the services come only after “About Me” and the work.",
+      },
+    },
+    solution: [
+      { title: { pl: "Prace w czterech grupach", en: "Work in four groups" }, body: { pl: "Content design, copywriting, projekty marketingowe oraz projekty ze studiów i własne. Każda grupa ma osobną podstronę.", en: "Content design, copywriting, marketing projects, and university and personal projects. Each group has its own page." } },
+      { title: { pl: "Pięć usług, jeden układ", en: "Five services, one layout" }, body: { pl: "Każda usługa ma nazwę, jedno zdanie obietnicy i krótki opis, więc łatwo je porównać.", en: "Every service has a name, a one-line promise and a short description, so they are easy to compare." } },
+      { title: { pl: "Kontakt zawsze pod ręką", en: "Contact always at hand" }, body: { pl: "Na komputerze przycisk „Get in touch” jest w menu, a strona główna kończy się formularzem.", en: "On desktop the “Get in touch” button sits in the menu, and the home page ends with a form." } },
+      { title: { pl: "Jeden mocny kolor", en: "One strong colour" }, body: { pl: "Czerwień, białe karty i szeryfowe nagłówki z kursywą. Charakter marki widać od razu, a tekst zostaje czytelny.", en: "Red, white cards and serif headlines with italics. The brand’s character shows at once and the text stays readable." } },
+    ],
+    techTitle: { pl: "Wdrożenie", en: "Build" },
+    tech: [
+      { pl: "Projekt w Figmie, wdrożenie we Framerze.", en: "Designed in Figma, built in Framer." },
+      { pl: "Na telefonie karty układają się jedna pod drugą, a menu chowa się pod jednym przyciskiem.", en: "On mobile the cards stack and the menu folds into a single button." },
+    ],
+  },
+  {
+    slug: "crosslab",
+    name: "CROSSLAB",
+    kind: { pl: "Moja marka", en: "My own brand" },
+    summary: {
+      pl: "Strony, systemy i grafiki dla firm, marek osobistych i klubów sportowych. Moja marka, oferta i strona, która tę ofertę sprzedaje.",
+      en: "Websites, systems and graphics for businesses, personal brands and sports clubs. My own brand, its offer and the site that sells it.",
+    },
+    client: { pl: "Moja marka", en: "My own brand" },
+    role: { pl: "Marka, UX/UI, front-end, oferta", en: "Brand, UX/UI, front-end, offer" },
+    stack: ["Next.js", "React", "Tailwind", "Supabase", "Resend", "Cloudflare"],
+    url: "https://crosslab.pl/",
+    urlLabel: "crosslab.pl",
+    shot: "/img/crosslab-shot.jpg",
+    shotRatio: 1600 / 835,
+    mobile: "/img/crosslab-mobile.jpg",
+    problem: {
+      pl: "Pod jedną marką mieszczą się strony, systemy, grafiki i nakładki na transmisje, a odbiorcą może być firma, marka osobista albo klub. Każdy z nich musi szybko znaleźć coś dla siebie.",
+      en: "One brand covers websites, systems, graphics and stream overlays, and the visitor may be a business, a personal brand or a club. Each of them has to find their part quickly.",
+    },
+    goal: {
+      pl: "Pierwszy ekran mówi, co robię i dla kogo. Dalej są realizacje, cztery usługi i proces, a na końcu krótki formularz wyceny.",
+      en: "The first screen says what I do and for whom. Then come the projects, four services and the process, and a short quote form at the end.",
+    },
+    solution: [
+      { title: { pl: "Identyfikacja i UI", en: "Identity and UI" }, body: { pl: "Znak, kolory i interfejs całej strony. Motyw zaznaczonej ramki z hero pokazuje od razu, że to praca projektanta.", en: "The mark, the colours and the UI of the whole site. The selection frame in the hero shows right away that this is design work." } },
+      { title: { pl: "Realizacje na początku", en: "Projects first" }, body: { pl: "Zaraz pod pierwszym ekranem są cztery strony, każda ze stackiem i linkiem.", en: "Four websites sit right below the first screen, each with its stack and a link." } },
+      { title: { pl: "Formularz wyceny", en: "Quote form" }, body: { pl: "Wybierasz, czego potrzebujesz, i ustawiasz budżet suwakiem. Możesz też zaznaczyć „Jeszcze nie wiem”.", en: "You pick what you need and set the budget with a slider. “I don’t know yet” is an option too." } },
+      { title: { pl: "Dwa języki i dwa motywy", en: "Two languages, two themes" }, body: { pl: "Strona działa po polsku i angielsku, w jasnym i ciemnym motywie.", en: "The site works in Polish and English, in light and dark themes." } },
+    ],
+    tech: [
+      { pl: "Next.js, React i Tailwind, do tego Supabase i Resend.", en: "Next.js, React and Tailwind, plus Supabase and Resend." },
+      { pl: "Wdrożenie: Cloudflare.", en: "Deployed on Cloudflare." },
+    ],
+  },
+  {
     slug: "apex-gym",
     name: "Apex Gym",
     kind: { pl: "Projekt koncepcyjny", en: "Concept project" },
@@ -412,48 +495,13 @@ export const CASES: Case[] = [
       { pl: "Wdrożenie: Cloudflare Workers.", en: "Deployed on Cloudflare Workers." },
     ],
   },
-  {
-    slug: "crosslab",
-    name: "CROSSLAB",
-    kind: { pl: "Moja marka", en: "My own brand" },
-    summary: {
-      pl: "Strony, systemy i grafiki dla firm, marek osobistych i klubów sportowych. Moja marka, oferta i strona, która tę ofertę sprzedaje.",
-      en: "Websites, systems and graphics for businesses, personal brands and sports clubs. My own brand, its offer and the site that sells it.",
-    },
-    client: { pl: "Moja marka", en: "My own brand" },
-    role: { pl: "Marka, UX/UI, front-end, oferta", en: "Brand, UX/UI, front-end, offer" },
-    stack: ["Next.js", "React", "Tailwind", "Supabase", "Resend", "Cloudflare"],
-    url: "https://crosslab.pl/",
-    urlLabel: "crosslab.pl",
-    shot: "/img/crosslab-shot.jpg",
-    shotRatio: 1600 / 835,
-    mobile: "/img/crosslab-mobile.jpg",
-    problem: {
-      pl: "Pod jedną marką mieszczą się strony, systemy, grafiki i nakładki na transmisje, a odbiorcą może być firma, marka osobista albo klub. Każdy z nich musi szybko znaleźć coś dla siebie.",
-      en: "One brand covers websites, systems, graphics and stream overlays, and the visitor may be a business, a personal brand or a club. Each of them has to find their part quickly.",
-    },
-    goal: {
-      pl: "Pierwszy ekran mówi, co robię i dla kogo. Dalej są realizacje, cztery usługi i proces, a na końcu krótki formularz wyceny.",
-      en: "The first screen says what I do and for whom. Then come the projects, four services and the process, and a short quote form at the end.",
-    },
-    solution: [
-      { title: { pl: "Identyfikacja i UI", en: "Identity and UI" }, body: { pl: "Znak, kolory i interfejs całej strony. Motyw zaznaczonej ramki z hero pokazuje od razu, że to praca projektanta.", en: "The mark, the colours and the UI of the whole site. The selection frame in the hero shows right away that this is design work." } },
-      { title: { pl: "Realizacje na początku", en: "Projects first" }, body: { pl: "Zaraz pod pierwszym ekranem są cztery strony, każda ze stackiem i linkiem.", en: "Four websites sit right below the first screen, each with its stack and a link." } },
-      { title: { pl: "Formularz wyceny", en: "Quote form" }, body: { pl: "Wybierasz, czego potrzebujesz, i ustawiasz budżet suwakiem. Możesz też zaznaczyć „Jeszcze nie wiem”.", en: "You pick what you need and set the budget with a slider. “I don’t know yet” is an option too." } },
-      { title: { pl: "Dwa języki i dwa motywy", en: "Two languages, two themes" }, body: { pl: "Strona działa po polsku i angielsku, w jasnym i ciemnym motywie.", en: "The site works in Polish and English, in light and dark themes." } },
-    ],
-    tech: [
-      { pl: "Next.js, React i Tailwind, do tego Supabase i Resend.", en: "Next.js, React and Tailwind, plus Supabase and Resend." },
-      { pl: "Wdrożenie: Cloudflare.", en: "Deployed on Cloudflare." },
-    ],
-  },
 ];
 
 export const WORK = {
   title: { pl: "Case studies", en: "Case studies" },
   lead: {
-    pl: "Trzy projekty, każdy od szkicu do wdrożenia. W środku: problem, decyzje, kod i liczby.",
-    en: "Three projects, each from sketch to launch. Inside: the problem, the decisions, the code and the numbers.",
+    pl: "Cztery projekty, każdy od szkicu do wdrożenia. W środku: problem, decyzje, kod i liczby.",
+    en: "Four projects, each from sketch to launch. Inside: the problem, the decisions, the code and the numbers.",
   },
   open: { pl: "Czytaj case study", en: "Read case study" },
 };
@@ -489,8 +537,8 @@ export const PROCESS = {
 };
 
 export const SKILLS: { group: T; items: string[] }[] = [
-  { group: { pl: "Front-end", en: "Front-end" }, items: ["React", "Next.js", "TypeScript", "JavaScript", "Astro", "Tailwind", "HTML", "CSS", "Framer Motion"] },
   { group: { pl: "Projektowanie", en: "Design" }, items: ["Figma", "UX/UI", "UX writing", "Framer"] },
+  { group: { pl: "Front-end", en: "Front-end" }, items: ["React", "Next.js", "TypeScript", "JavaScript", "Astro", "Tailwind", "HTML", "CSS", "Framer Motion"] },
   { group: { pl: "Dane", en: "Data" }, items: ["Supabase", "PostgreSQL", "PHP", "MySQL"] },
   { group: { pl: "Narzędzia", en: "Tooling" }, items: ["Git", "GitHub", "Cloudflare", "Resend", "Claude Code", "Gemini"] },
   { group: { pl: "IT i sieci", en: "IT & networks" }, items: ["Windows 11", "Active Directory", "MikroTik", "Cisco", "LAN"] },

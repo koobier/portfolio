@@ -55,6 +55,8 @@ export function Work() {
   const { t } = useLang();
   const reduce = useReducedMotion();
   const [hover, setHover] = useState<number | null>(null);
+  // over "Visit site" the preview steps aside; the row stays highlighted
+  const [onLive, setOnLive] = useState(false);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const x = useSpring(mx, { stiffness: 180, damping: 22, mass: 0.5 });
@@ -76,18 +78,17 @@ export function Work() {
 
         <ul className="mt-14 border-t border-ink lg:mt-20" onPointerLeave={() => setHover(null)}>
           {CASES.map((c, i) => (
-            <li key={c.slug} className="border-b-2 border-dotted border-gray-3">
+            <li key={c.slug} onPointerEnter={() => setHover(i)} className="group relative border-b-2 border-dotted border-gray-3">
+              <span aria-hidden className="pointer-events-none absolute inset-x-0 -bottom-[2px] h-[2px] origin-left scale-x-0 bg-orange transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100" />
               <Link
                 href={`/case/${c.slug}/`}
-                onPointerEnter={() => setHover(i)}
                 onFocus={() => setHover(i)}
                 onBlur={() => setHover(null)}
-                className="group relative grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 py-6 sm:gap-x-8 lg:grid-cols-[48px_minmax(0,1fr)_170px_200px_48px] lg:py-9"
+                className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 py-6 sm:gap-x-8 lg:grid-cols-[48px_minmax(0,1fr)_170px_200px_48px] lg:py-9"
               >
                 <span className="dot text-[16px] text-orange tabular">0{i + 1}</span>
-                <span aria-hidden className="pointer-events-none absolute inset-x-0 -bottom-[2px] h-[2px] origin-left scale-x-0 bg-orange transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100" />
                 <span
-                  className="font-display text-[clamp(30px,4.3vw,76px)] uppercase leading-[0.9] tracking-[-0.03em] transition-[font-variation-settings,color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] [font-variation-settings:'wdth'_88,'wght'_760] group-hover:text-orange lg:group-hover:[font-variation-settings:'wdth'_108,'wght'_820]"
+                  className="font-display text-[clamp(30px,4.3vw,76px)] xl:text-[clamp(36px,3.5vw,76px)] uppercase leading-[0.9] tracking-[-0.03em] transition-[font-variation-settings,color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] [font-variation-settings:'wdth'_88,'wght'_760] group-hover:text-orange xl:whitespace-nowrap xl:group-hover:[font-variation-settings:'wdth'_96,'wght'_820]"
                 >
                   {c.name}
                 </span>
@@ -114,8 +115,11 @@ export function Work() {
               {/* outside the row link: an anchor can't sit inside another anchor */}
               <div className="-mt-1 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 pb-7 sm:gap-x-8 lg:-mt-4 lg:grid-cols-[48px_minmax(0,1fr)] lg:pb-9">
                 <span className="dot invisible text-[16px] tabular" aria-hidden>0{i + 1}</span>
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                 <a
                   href={c.url}
+                  onPointerEnter={() => setOnLive(true)}
+                  onPointerLeave={() => setOnLive(false)}
                   target="_blank"
                   rel="noopener"
                   aria-label={`${t(UI.live)}: ${c.name}`}
@@ -126,6 +130,8 @@ export function Work() {
                     <ArrowUR className="h-3 w-3" />
                   </span>
                 </a>
+                {c.codeNote && <span className="text-[13px] text-gray-1">{t(c.codeNote)}</span>}
+                </div>
               </div>
             </li>
           ))}
@@ -136,7 +142,7 @@ export function Work() {
       {!reduce && (
         <motion.div className="pointer-events-none fixed left-0 top-0 z-40 hidden lg:block" style={{ x, y }} aria-hidden>
           <AnimatePresence>
-            {hover !== null && (
+            {hover !== null && !onLive && (
               <motion.div
                 key="pv"
                 className="-translate-x-1/2 -translate-y-[115%] overflow-hidden rounded-[6px] shadow-[0_30px_60px_-20px_rgb(0_0_0/0.45)]"
